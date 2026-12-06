@@ -5,7 +5,7 @@ const main = async (filename: string) => {
 
   const file = await open(filename);
   for await (const line of file.readLines()) {
-    const num = parseInt(line)!;
+    const num = parseInt(line);
     scores.set(num, (scores.get(num) || 0) + 1);
   }
 
@@ -13,7 +13,7 @@ const main = async (filename: string) => {
     .keys()
     .map((i) => {
       return {
-        num: i!,
+        num: i,
         freq: scores.get(i)!,
       };
     })
@@ -22,10 +22,13 @@ const main = async (filename: string) => {
     .map((i) => i.num);
 
   const answerA = sorted.slice(-3).reduce((p, c) => p * c);
-  const answerB = [sorted[0], sorted[1], sorted[2]].reduce((p, c) => p! * c!);
-
   console.log("Problem 1: ", answerA);
-  console.log("Problem 2: ", answerB);
+
+  const [a, b, c] = sorted;
+  if (a && b && c) {
+    const answerB = [a, b, c].reduce((p, c) => p * c);
+    console.log("Problem 2: ", answerB);
+  }
 };
 
 main(process.argv[2]!);
